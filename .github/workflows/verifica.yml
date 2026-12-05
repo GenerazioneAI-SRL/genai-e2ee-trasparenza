@@ -1,0 +1,46 @@
+# Verifica del registro a ogni push e PR: catena firmata di ogni ambiente con le chiavi pubbliche del repo, e append-only (la versione
+# precedente di ogni log.jsonl deve essere un prefisso di quella nuova). Il codice di verifica è quello di genai-e2ee (web/manifest.mjs,
+# ext/src/core.js) al commit fissato qui sotto: si aggiorna con una PR.
+name: verifica
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+env:
+  # genai-e2ee al commit della E12 per ambiente (aggiornare con una PR quando cambia il formato)
+  MOTORE_COMMIT: DA-COMPILARE-sha40-di-main-di-genai-e2ee
+jobs:
+  verifica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: codice di verifica di genai-e2ee
+        env:
+          GH_TOKEN: ${{ secrets.GENAI_E2EE_READ_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/motore
+          gh api "repos/GenerazioneAI-SRL/genai-e2ee/tarball/$MOTORE_COMMIT" | tar -xz -C /tmp/motore --strip-components 1
+      - name: catena firmata
+        run: |
+          set -euo pipefail
+          for env in stg prod; do
+            if [ -s "$env/log.jsonl" ]; then node /tmp/motore/web/manifest.mjs verify-log --log "$env/log.jsonl" --keys "chiavi/$env.json"; else echo "$env: vuoto"; fi
+          done
+      - name: solo aggiunte
+        run: |
+          set -euo pipefail
+          base="${{ github.event.pull_request.base.sha || github.event.before }}"
+          if [ -z "$base" ] || [ "$base" = 0000000000000000000000000000000000000000 ]; then echo "primo commit"; exit 0; fi
+          for env in stg prod; do
+            old="$(git show "$base:$env/log.jsonl" 2>/dev/null || true)"
+            new="$(cat "$env/log.jsonl")"
+            case "$new" in "$old"*) echo "$env: solo aggiunte" ;; *) echo "::error::$env/log.jsonl: righe tolte o cambiate rispetto a $base"; exit 1 ;; esac
+          done
