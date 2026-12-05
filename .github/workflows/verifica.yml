@@ -9,7 +9,8 @@ on:
 permissions:
   contents: read
 env:
-  # genai-e2ee al commit della E12 per ambiente (aggiornare con una PR quando cambia il formato)
+  # genai-e2ee al commit della E12 per ambiente (lo scrive ~/Desktop/comandi/e2ee-e12-preparazione.sh al primo push; poi una PR quando cambia
+  # il formato)
   MOTORE_COMMIT: DA-COMPILARE-sha40-di-main-di-genai-e2ee
 jobs:
   verifica:
@@ -21,14 +22,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # genai-e2ee resta privato fino alla revisione crittografica esterna (decisione del CTO del 2026-12-05): finché non è pubblico serve il
+      # segreto GENAI_E2EE_READ_TOKEN (sola lettura); senza, la catena firmata si salta con un avviso e resta il controllo «solo aggiunte».
       - name: codice di verifica di genai-e2ee
+        id: motore
         env:
-          GH_TOKEN: ${{ secrets.GENAI_E2EE_READ_TOKEN }}
+          GH_TOKEN: ${{ secrets.GENAI_E2EE_READ_TOKEN || github.token }}
         run: |
           set -euo pipefail
           mkdir -p /tmp/motore
-          gh api "repos/GenerazioneAI-SRL/genai-e2ee/tarball/$MOTORE_COMMIT" | tar -xz -C /tmp/motore --strip-components 1
+          if gh api "repos/GenerazioneAI-SRL/genai-e2ee/tarball/$MOTORE_COMMIT" > /tmp/motore.tgz 2>/dev/null; then
+            tar -xzf /tmp/motore.tgz -C /tmp/motore --strip-components 1; echo "ok=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::genai-e2ee al commit $MOTORE_COMMIT non leggibile (repo privato senza GENAI_E2EE_READ_TOKEN?): catena firmata non verificata"
+          fi
       - name: catena firmata
+        if: steps.motore.outputs.ok == '1'
         run: |
           set -euo pipefail
           for env in stg prod; do

@@ -13,6 +13,12 @@ non è quello di una voce, se una voce manca o se il registro viene riscritto.
 
 Un registro per ambiente: l'estensione degli store conosce solo la chiave di produzione e verifica ogni riga del suo registro.
 
+Le voci le firma la CI di `genai-e2ee` (workflow `firma-manifesto`, chiave privata solo nel segreto di un GitHub Environment: `e2ee-prod` con
+approvazione manuale), e ogni busta firmata ha anche una voce su **Sigstore Rekor** (cosign keyless, identità del workflow
+`https://github.com/GenerazioneAI-SRL/genai-e2ee/.github/workflows/firma-manifesto.yml@refs/heads/main`): busta e bundle sono asset della release
+`web-<commit>`. Per controllarla: `cosign verify-blob --bundle e2ee-manifest-<env>-<seq>-<run>.sigstore.json --certificate-identity <identità>
+--certificate-oidc-issuer https://token.actions.githubusercontent.com e2ee-manifest-<env>-<seq>-<run>.json`.
+
 ## Regole
 
 - Si **aggiunge** soltanto: niente force-push, niente righe tolte o cambiate (regola del branch e CI `verifica`, che rifiuta un registro di
