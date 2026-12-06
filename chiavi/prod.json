@@ -1,1 +1,13 @@
-{"keys": []}
+{
+  "keys": [
+    {
+      "kid": "e2ee-manifest-prod-20261206",
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "oR1AOmUe7PrXWslSoY0qU53khfkkAEwg4mSNY8iDlPA",
+      "envs": [
+        "prod"
+      ]
+    }
+  ]
+}

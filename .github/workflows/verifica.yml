@@ -11,7 +11,7 @@ permissions:
 env:
   # genai-e2ee al commit della E12 per ambiente (lo scrive ~/Desktop/comandi/e2ee-e12-preparazione.sh al primo push; poi una PR quando cambia
   # il formato)
-  MOTORE_COMMIT: DA-COMPILARE-sha40-di-main-di-genai-e2ee
+  MOTORE_COMMIT: f3de6b7bab5e02cc4782589320b76994c79f2cd1
 jobs:
   verifica:
     runs-on: ubuntu-latest

@@ -1,3 +1,13 @@
 {
-  "keys": []
+  "keys": [
+    {
+      "kid": "e2ee-manifest-stg-20261206",
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "PUr31wZ_3VJyfd3ZoLovxOHakocWemLFBGwCc9KR9MA",
+      "envs": [
+        "stg"
+      ]
+    }
+  ]
 }
