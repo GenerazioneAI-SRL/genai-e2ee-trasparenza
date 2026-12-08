@@ -1,0 +1,55 @@
+# Monitor del registro delle chiavi E2EE di GenAI ID (monitor/registro-chiavi.mjs): ogni ora cerca su Sigstore Rekor tutte le voci firmate con
+# la chiave di Rekor di ID (fissata in chiavi/registro-chiavi-<env>.json), scarica teste e catena da auth(-stg).generazioneai.it, rifà e verifica
+# ogni testa. Un problema (voce di Rekor senza testa pubblicata, due hash per la stessa seq, seq o atMs all'indietro, catena rotta, firma o chiave
+# non fissata) apre una issue, o commenta quella aperta con lo stesso titolo. Nessuno stato nel repo: ricalcola tutto a ogni giro. Solo letture
+# su Rekor e su ID.
+name: monitor-registro-chiavi
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      env:
+        description: 'Ambiente (vuoto = stg e prod)'
+        required: false
+        default: ''
+  pull_request:
+    paths:
+      - 'monitor/**'
+      - 'chiavi/registro-chiavi-*.json'
+      - '.github/workflows/monitor-registro-chiavi.yml'
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: monitor-registro-chiavi
+  cancel-in-progress: false
+jobs:
+  prove:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: prove con risposte finte
+        run: node --test monitor/registro-chiavi.test.mjs
+  monitor:
+    if: github.event_name != 'pull_request'
+    needs: prove
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: registro delle chiavi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOLO_ENV: ${{ inputs.env }}
+        run: |
+          set -euo pipefail
+          if [ -n "${SOLO_ENV:-}" ]; then node monitor/registro-chiavi.mjs --env "$SOLO_ENV"; else node monitor/registro-chiavi.mjs; fi

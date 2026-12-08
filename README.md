@@ -42,3 +42,26 @@ Per rifare il codice: il pacchetto della release `web-<commit>` di `genai-e2ee` 
 (`files`, SRI SHA-384), insieme alla Content-Security-Policy servita (`csp`).
 
 La testa (`{size, head}` di `verify-log`) è il **checkpoint**: chi ne conserva uno scopre ogni riscrittura successiva.
+
+## Registro delle chiavi E2EE di GenAI ID
+
+Oltre al codice web, GenAI ID tiene un **registro di trasparenza delle chiavi pubbliche** della chat cifrata (formato `genai-keylog v1`):
+una catena di voci in sola aggiunta e, a intervalli, una **testa** firmata Ed25519,
+`LP("genai-keylog-head:v1", u64be(seq), hash, u64be(atMs))`, scritta su **Sigstore Rekor** come voce `hashedrekord` (lo sha256 della
+dichiarazione, firmato con la chiave P-256 di Rekor di ID). Le rotte pubbliche, senza login, sono su `auth.generazioneai.it` (staging
+`auth-stg.generazioneai.it`): `/e2ee/log/jwks`, `/e2ee/log/heads?afterSeq&afterAtMs`, `/e2ee/log/chain?afterSeq`.
+
+| File | Cosa |
+|---|---|
+| `chiavi/registro-chiavi-prod.json`, `chiavi/registro-chiavi-stg.json` | `{rekorPublicKeyPem, headKeys: {kid: x}}`: la chiave pubblica di Rekor di ID e quelle delle teste, **fissate qui** con una PR (vuote finché le chiavi non sono generate) |
+| `monitor/registro-chiavi.mjs` | il monitor (Node 22, nessuna dipendenza) |
+| `.github/workflows/monitor-registro-chiavi.yml` | lo lancia ogni ora e a mano |
+
+Il monitor cerca su Rekor **tutte** le voci firmate con la chiave di ID (non solo quelle che ID dichiara), scarica teste e catena e controlla che
+ogni voce di Rekor corrisponda a una testa pubblicata (altrimenti: possibile **vista divisa**), che ogni testa abbia la sua voce su Rekor e una
+firma valida di una chiave fissata, che ci sia un solo hash per `seq`, che `seq` e `atMs` non tornino indietro e che la catena sia continua
+(`prev` = hash precedente, la testa uguale alla voce al suo `seq`). Ogni problema apre una issue (o commenta quella aperta con lo stesso titolo).
+Non tiene stato: ricalcola tutto a ogni giro, e non scrive mai su Rekor.
+
+Per farlo girare da sé: `node monitor/registro-chiavi.mjs --a-secco` (stampa i problemi senza aprire issue); prove con risposte finte:
+`node --test monitor/registro-chiavi.test.mjs`.
