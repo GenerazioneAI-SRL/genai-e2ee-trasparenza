@@ -1,0 +1,75 @@
+# Monitor del registro delle chiavi E2EE di GenAI ID (monitor/registro-chiavi.mjs): ogni ora cerca su Sigstore Rekor tutte le voci firmate con
+# la chiave di Rekor di ID (fissata in chiavi/registro-chiavi-<env>.json), scarica teste e catena da auth(-stg).generazioneai.it, rifà e verifica
+# ogni testa. Un problema (voce di Rekor senza testa pubblicata, due hash per la stessa seq, seq o atMs all'indietro, catena rotta, firma o chiave
+# non fissata, chiavi non fissate qui mentre ID le pubblica) apre una issue, o commenta quella aperta con lo stesso titolo. Nessuno stato nel
+# repo: ricalcola tutto a ogni giro. Solo letture su Rekor e su ID.
+# Monitor cieco: dopo 3 giri falliti di fila (rete, Rekor, codice) l'issue con l'etichetta `monitor-registro` (monitor/allarmi.mjs giri); un
+# monitor che non gira lo segnala keepalive-monitor.yml. Azioni fissate per SHA.
+name: monitor-registro-chiavi
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      env:
+        description: 'Ambiente (vuoto = stg e prod)'
+        required: false
+        default: ''
+  pull_request:
+    paths:
+      - 'monitor/**'
+      - 'chiavi/registro-chiavi-*.json'
+      - '.github/workflows/monitor-registro-chiavi.yml'
+      - '.github/workflows/keepalive-monitor.yml'
+permissions:
+  contents: read
+  issues: write
+  actions: read
+concurrency:
+  group: monitor-registro-chiavi
+  cancel-in-progress: false
+jobs:
+  prove:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: prove con risposte finte
+        run: node --test monitor/registro-chiavi.test.mjs monitor/allarmi.test.mjs
+  monitor:
+    if: github.event_name != 'pull_request'
+    needs: prove
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: registro delle chiavi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOLO_ENV: ${{ inputs.env }}
+        run: |
+          set -euo pipefail
+          if [ -n "${SOLO_ENV:-}" ]; then node monitor/registro-chiavi.mjs --env "$SOLO_ENV"; else node monitor/registro-chiavi.mjs; fi
+  # Anche quando il monitor o le prove falliscono: 3 giri falliti di fila aprono l'issue `monitor-registro`, il primo riuscito la chiude.
+  allarme-giri:
+    if: always() && github.event_name != 'pull_request'
+    needs: [prove, monitor]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: giri falliti di fila
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ESITO: ${{ (needs.prove.result == 'success' && needs.monitor.result == 'success') && 'success' || 'failure' }}
+        run: node monitor/allarmi.mjs giri --esito "$ESITO" --run "${{ github.run_id }}"
