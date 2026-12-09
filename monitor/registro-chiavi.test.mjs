@@ -130,11 +130,27 @@ test('chiave di Rekor dichiarata da ID diversa da quella fissata', async () => {
   assert.deepEqual(titoli(e), ['[registro-chiavi prova] chiave di Rekor di ID diversa da quella fissata']);
 });
 
-test('chiavi non ancora fissate: avviso, nessuna chiamata', async () => {
+test('chiavi non fissate ma ID le pubblica: problema, non un salto', async () => {
   const m = mondo();
   const e = await giro(m, { rekorPublicKeyPem: '', headKeys: {} });
-  assert.match(e.avviso, /senza chiavi fissate/);
-  assert.equal(m.chiamate.length, 0);
+  assert.equal(e.avviso, undefined);
+  assert.deepEqual(titoli(e), ['[registro-chiavi prova] ID pubblica le chiavi del registro ma qui non sono fissate']);
+  // basta il JWKS: niente Rekor, niente teste
+  assert.deepEqual(m.chiamate.map((c) => new URL(c.url).pathname), ['/e2ee/log/jwks']);
+  // anche solo rekorKeySha256 senza chiavi delle teste
+  const solo = await giro(mondo({ jwks: { keys: [], rekorKeySha256: spkiSha256(PEM) } }), { rekorPublicKeyPem: '', headKeys: {} });
+  assert.equal(solo.problemi.length, 1);
+});
+
+test('chiavi non fissate e ID non ne pubblica: avviso e salto', async () => {
+  const vuoto = await giro(mondo({ jwks: { keys: [] } }), { rekorPublicKeyPem: '', headKeys: {} });
+  assert.match(vuoto.avviso, /senza chiavi fissate/);
+  assert.deepEqual(vuoto.problemi, []);
+  const giu = async () => { throw Object.assign(new Error('HTTP 503'), { status: 503 }); };
+  const e = await controllaAmbiente({ env: 'prova', base: BASE, rekor: REKOR, http: giu, leggiChiavi: async () => ({ rekorPublicKeyPem: '', headKeys: {} }) });
+  assert.match(e.avviso, /HTTP 503/);
+  // con le chiavi fissate un 503 non è un salto: il giro fallisce
+  await assert.rejects(controllaAmbiente({ env: 'prova', base: BASE, rekor: REKOR, http: giu, leggiChiavi: async () => CHIAVI }), /503/);
 });
 
 test('issue: nuova se non ce n\'è una aperta con lo stesso titolo, altrimenti un commento', () => {
@@ -145,4 +161,27 @@ test('issue: nuova se non ce n\'è una aperta con lo stesso titolo, altrimenti u
   assert.equal(fatte.at(-1)[1], 'create');
   assert.deepEqual(apriOCommenta(pr, { repo: 'o/r', gh: gh([{ number: 12, title: '[registro-chiavi prod] due hash diversi per la seq 7 (vecchia)' }, { number: 9, title: pr.titolo }]) }), { azione: 'commento', numero: 9 });
   assert.deepEqual(fatte.at(-1).slice(0, 3), ['issue', 'comment', '9']);
+});
+
+test('testa che l\'indice di Rekor non mostra ancora: letta per UUID, nessun problema; se la voce non c\'è resta il problema', async () => {
+  const tutte = Object.fromEntries(V.heads.map((h) => [h.rekor.uuid, { body: h.rekor.body, integratedTime: h.rekor.integratedTime, logID: h.rekor.logID, logIndex: h.rekor.logIndex }]));
+  const ultima = V.heads.at(-1).rekor.uuid;
+  // l'indice non ha l'ultima voce, il log sì
+  const base = mondo({ voci: tutte });
+  const http = async (url, o = {}) => {
+    if (new URL(url).pathname === '/api/v1/index/retrieve') return Object.keys(tutte).filter((u) => u !== ultima);
+    return base.http(url, o);
+  };
+  const ok = await controllaAmbiente({ env: 'prova', base: BASE, rekor: REKOR, http, leggiChiavi: async () => CHIAVI });
+  assert.deepEqual(ok.problemi, []);
+  // né nell'indice né nel log: testa senza voce
+  const senza = { ...tutte }; delete senza[ultima];
+  const m = mondo({ voci: senza });
+  const http2 = async (url, o = {}) => {
+    if (new URL(url).pathname === '/api/v1/log/entries/retrieve') return o.body.entryUUIDs.filter((id) => senza[id]).map((id) => ({ [id]: senza[id] }));
+    return m.http(url, o);
+  };
+  const ko = await controllaAmbiente({ env: 'prova', base: BASE, rekor: REKOR, http: http2, leggiChiavi: async () => CHIAVI });
+  assert.equal(ko.problemi.length, 1);
+  assert.match(ko.problemi[0].titolo, /testa senza voce su Rekor/);
 });

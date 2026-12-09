@@ -1,0 +1,38 @@
+# Keepalive del monitor del registro delle chiavi. In un repo pubblico GitHub disattiva i workflow pianificati dopo 60 giorni senza attività:
+# ogni 6 ore questo workflow riattiva (`gh workflow enable`, che azzera il conto) il monitor e sé stesso, poi controlla che il monitor (cron
+# orario) abbia fatto un giro pianificato nelle ultime 3 ore; se no, o se è disattivato, apre l'issue con l'etichetta `monitor-fermo`
+# (monitor/allarmi.mjs fermo), che si chiude da sola quando il monitor riprende. Azioni fissate per SHA.
+name: keepalive-monitor
+on:
+  schedule:
+    - cron: '41 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+  actions: write
+concurrency:
+  group: keepalive-monitor
+  cancel-in-progress: false
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      # prima l'allarme (vede lo stato vero, anche «disabled_inactivity»), poi la riattivazione
+      - name: monitor fermo?
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node monitor/allarmi.mjs fermo --ore 3
+      - name: riattiva monitor e keepalive
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh workflow enable monitor-registro-chiavi.yml --repo "$GITHUB_REPOSITORY"
+          gh workflow enable keepalive-monitor.yml --repo "$GITHUB_REPOSITORY"

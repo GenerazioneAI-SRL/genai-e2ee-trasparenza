@@ -1,191 +1,191 @@
 {
- "origine": "GENAI-ID-BE src/shared/e2ee/key-log/vectors/keylog-v1.json (ramo feat/e2ee-sodium-t1-registro, a86c1edef): solo le parti pubbliche che servono al monitor. Chiavi di prova, non di un ambiente.",
- "headJwks": {
-  "keys": [
-   {
-    "kty": "OKP",
-    "crv": "Ed25519",
-    "x": "I1BYwqVRTotsGGH2QtxRHHUxz1WhdLuE_ZgT9chIUvk",
-    "kid": "e2ee-log-vectors-1",
-    "alg": "EdDSA",
-    "use": "sig",
-    "key_ops": [
-     "verify"
+  "origine": "GENAI-ID-BE src/shared/e2ee/key-log/vectors/keylog-v1.json (ramo feat/e2ee-sodium-t1-registro, 21969eea): solo le parti pubbliche che servono al monitor. Chiavi di prova, non di un ambiente.",
+  "headJwks": {
+    "keys": [
+      {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "I1BYwqVRTotsGGH2QtxRHHUxz1WhdLuE_ZgT9chIUvk",
+        "kid": "e2ee-log-vectors-1",
+        "alg": "EdDSA",
+        "use": "sig",
+        "key_ops": [
+          "verify"
+        ]
+      }
     ]
-   }
+  },
+  "rekorSubmitterKeyDerHex": "3059301306072a8648ce3d020106082a8648ce3d030107034200042c12176e9375218cb8549f76f565526854158dee2465e641bb1e24cfef536fa66150a2769aecfb598f3a8d2ca414db57a4c7472d1f54f3cce84baaa4f2c2faad",
+  "chain": [
+    {
+      "seq": 1,
+      "prev": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "hash": "fIdgPeYGvHwNZhYQpLJdh6lNJw3Hp2EQfNJYmf7R4YA"
+    },
+    {
+      "seq": 2,
+      "prev": "fIdgPeYGvHwNZhYQpLJdh6lNJw3Hp2EQfNJYmf7R4YA",
+      "hash": "1757DEgRaxWUmvGe92A_mRQozHEYX32f7omua094hHs"
+    },
+    {
+      "seq": 3,
+      "prev": "1757DEgRaxWUmvGe92A_mRQozHEYX32f7omua094hHs",
+      "hash": "8NqwKu8qTjAJ-wHlrn9wdk9S8XBt4x0AOgfO3iRs3PA"
+    },
+    {
+      "seq": 4,
+      "prev": "8NqwKu8qTjAJ-wHlrn9wdk9S8XBt4x0AOgfO3iRs3PA",
+      "hash": "n1SCB6oHRy0OCqsn81uUxgcrdT2Z1umxJd3d6fbx4PE"
+    },
+    {
+      "seq": 5,
+      "prev": "n1SCB6oHRy0OCqsn81uUxgcrdT2Z1umxJd3d6fbx4PE",
+      "hash": "PS1LBZC3KdBuyj1_YK9vhMnY91hiRvWWDIJ1npLofD4"
+    },
+    {
+      "seq": 6,
+      "prev": "PS1LBZC3KdBuyj1_YK9vhMnY91hiRvWWDIJ1npLofD4",
+      "hash": "JJNFDcD5lHi-sYf0sJiF2R93KcHap2nFlotUCaY6eEE"
+    },
+    {
+      "seq": 7,
+      "prev": "JJNFDcD5lHi-sYf0sJiF2R93KcHap2nFlotUCaY6eEE",
+      "hash": "lA23h1eKrvIdolYIGFfNXquC-cmj0SAveq21g1M3UFM"
+    },
+    {
+      "seq": 8,
+      "prev": "lA23h1eKrvIdolYIGFfNXquC-cmj0SAveq21g1M3UFM",
+      "hash": "MjT_XGwVM4v0fI7amdSJQoVO7crAjPOUCA6gHVgpaG0"
+    },
+    {
+      "seq": 9,
+      "prev": "MjT_XGwVM4v0fI7amdSJQoVO7crAjPOUCA6gHVgpaG0",
+      "hash": "iaqnAKrTaMms0ThpcaIEqr_uljGQ4MNZkLyLcPCIbRk"
+    },
+    {
+      "seq": 10,
+      "prev": "iaqnAKrTaMms0ThpcaIEqr_uljGQ4MNZkLyLcPCIbRk",
+      "hash": "Cftm2II2Y7dFuBRoFEEIPiuRU5DxPshVmvhVO6as2h0"
+    },
+    {
+      "seq": 11,
+      "prev": "Cftm2II2Y7dFuBRoFEEIPiuRU5DxPshVmvhVO6as2h0",
+      "hash": "K-39FX390QVKvevxfDpsJDl82beTKZhcG3_1F--EJVI"
+    },
+    {
+      "seq": 12,
+      "prev": "K-39FX390QVKvevxfDpsJDl82beTKZhcG3_1F--EJVI",
+      "hash": "eKC9mBptAISrO2p3RsHvPktbi6-rJIUrV4nk_8meQLE"
+    },
+    {
+      "seq": 13,
+      "prev": "eKC9mBptAISrO2p3RsHvPktbi6-rJIUrV4nk_8meQLE",
+      "hash": "_1bXWETXNRCvjYL8C5MBwbbgpVr72kFTCQ8g89Lq8vk"
+    },
+    {
+      "seq": 14,
+      "prev": "_1bXWETXNRCvjYL8C5MBwbbgpVr72kFTCQ8g89Lq8vk",
+      "hash": "YUfp4fVxoR0b-7aOu9aWrFVdWAKD2jmExyoNCDEwDLw"
+    },
+    {
+      "seq": 15,
+      "prev": "YUfp4fVxoR0b-7aOu9aWrFVdWAKD2jmExyoNCDEwDLw",
+      "hash": "oES6ACNhpHs0a1Uf7Jy7tLUSxzW5_bcs0sHdlGji9bI"
+    }
+  ],
+  "heads": [
+    {
+      "seq": 6,
+      "hash": "JJNFDcD5lHi-sYf0sJiF2R93KcHap2nFlotUCaY6eEE",
+      "at": "2025-12-08T00:00:06.500Z",
+      "atMs": 1765152006500,
+      "kid": "e2ee-log-vectors-1",
+      "signature": "0zcu3sux3Eh4nIVa9vS3240lh38yY4wh1f4SBLd938sDPfBfOOUNN89HX4rwbNEF8UXE9QC2NFTIh_s9qdBzDQ",
+      "rekor": {
+        "uuid": "6573c6a236be5c718fdcdbe65242edb9b5de087148c4cad1c8509dfcb5954a1c93423485b9623370",
+        "body": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiI4MDdhMzkxMzNjNjMyZmRlZmY2MDM4NzQyNjI5N2VkMjExNjY0ZjJjMzYwZjIwZDdjODFiOGY2Zjk1OThlMDA1In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJR01POEtyclp5czFrODBWTUVic3hBYkhwaDdEenVmMjFWUVNwdFJUOElzWUFpRUFreE56bVZDUGR1VGdDL1hvaHdTeVZDNEZ1WW9zd1hjRjV4dVdTVVpwbFVrPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVEVKSldHSndUakZKV1hrMFZrbzVNamxYVmxOaFJsRldhbVUwYXdwYVpWcENkWGcwYTNvck9WUmlObHBvVlV0S01tMTFlamRYV1RnMmFsTjVhMFpPZEZod1RXUklURkk1VlRnNGVtOVRObkZyT0hOTU5uSlJQVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+        "integratedTime": 1765152100,
+        "logID": "7a11c776bf3ea504bdd8adfa854119f9bd9bb70285e3dd531ff274b2d29ff88d",
+        "logIndex": 4100000,
+        "verification": {
+          "signedEntryTimestamp": "MEUCIQCAU7omk81O/uU1hnbiJYOp1jUtoZ0Ns8ngQ7c927RSWwIgdnDlI19jR+3AXrH0bzPyznOwLbD8AGxRA2OiN1sJHqw=",
+          "inclusionProof": {
+            "logIndex": 3,
+            "rootHash": "3de7293dfc39fba8e9cc26c05125a2359e1059a8a5613210c5ca384c9fcbb9e8",
+            "treeSize": 5,
+            "hashes": [
+              "a0d6b3cce5fe199d5b25a592f34ae844943b908eacf23635dca0499cde7bca22",
+              "9b50f8bb742740e90051748e45e6dd17f6f56fe7dc1eab4bd862aa683ad85098",
+              "7c633097adf6d3e6bf1850c9a9aba4a6b0be62203dc7dd5a0fc71d47e3ad40ab"
+            ],
+            "checkpoint": "rekor.vectors.test - 7310405020157893745\n5\nPecpPfw5+6jpzCbAUSWiNZ4QWailYTIQxco4TJ/Lueg=\n\n— rekor.vectors.test ehHHdjBFAiBRHB48fF4kEVkNOPvUrEQsdTLVBSB2eFGBvoUYS80afAIhAJeSn3AjyVltJgSopz4GAn42aQyhGdL1mMRgjvFnldl9\n"
+          }
+        }
+      },
+      "rekorAtMs": 1765152006500,
+      "statementHex": "0000001467656e61692d6b65796c6f672d686561643a7631000000080000000000000006000000202493450dc0f99478beb187f4b09885d91f7729c1daa769c5968b5409a63a7841000000080000019afb422164"
+    },
+    {
+      "seq": 10,
+      "hash": "Cftm2II2Y7dFuBRoFEEIPiuRU5DxPshVmvhVO6as2h0",
+      "at": "2025-12-08T00:00:10.500Z",
+      "atMs": 1765152010500,
+      "kid": "e2ee-log-vectors-1",
+      "signature": "Fw5kqbGnLEKHv6UQol_SwrkMVlU2Ocju04LSs2TgEXKPcy-RD_MIqh_QVqn8sT7tPpY4bOcp2S81nYpEtDsnAw",
+      "rekor": {
+        "uuid": "6573c6a236be5c71abd5dc9bd552c864987bc64df94616ef3359ce461c4a1687aefc22a6557f2425",
+        "body": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiIxZTcwY2UyOWQ3YjU5MjQ0NWY5NDViOGU4NWFjNDc4MGYyMTQzOTMyMjEyOTQxODM3ZGJlOGFjNGEyNmI5ZGY4In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FWUNJUURuSnJCbEJKUmhaYjNudkpzMCtLL1drejc5dkJpQWgyUnBYWnl2ZjlPZ2t3SWhBSkZJcnlqc2V4dlR1L1FXY2MvMzI0cHUyRGVhelhsd1VEUk04VGZyMWtXQyIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVEVKSldHSndUakZKV1hrMFZrbzVNamxYVmxOaFJsRldhbVUwYXdwYVpWcENkWGcwYTNvck9WUmlObHBvVlV0S01tMTFlamRYV1RnMmFsTjVhMFpPZEZod1RXUklURkk1VlRnNGVtOVRObkZyT0hOTU5uSlJQVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+        "integratedTime": 1765152101,
+        "logID": "7a11c776bf3ea504bdd8adfa854119f9bd9bb70285e3dd531ff274b2d29ff88d",
+        "logIndex": 4100001,
+        "verification": {
+          "signedEntryTimestamp": "MEUCIQCIxfVoeFne+p9t2KLK1eV8mdKOyjjS8ifm+Paez2JsygIgL6l6IGIhNhAlilhRccASrXsom7lzzq5iMFcyOcpd86A=",
+          "inclusionProof": {
+            "logIndex": 3,
+            "rootHash": "36d16caf4b4807fdc7387d0ea107d13a59a96d6c38f015a0c414a9d371092a8e",
+            "treeSize": 5,
+            "hashes": [
+              "94ef72da040e219844bf076a0c1d1db5aa68795943a5306b7ec3970730c472eb",
+              "61b8142c5686d55da7a4543ba750290ee4d3d25a01b6095c1c322719552a9cc4",
+              "e0b924f0e840e0c93b53001fc15cd786daff10e7cbc5af8f190cd5e9ebc4afd7"
+            ],
+            "checkpoint": "rekor.vectors.test - 7310405020157893745\n5\nNtFsr0tIB/3HOH0OoQfROlmpbWw48BWgxBSp03EJKo4=\n\n— rekor.vectors.test ehHHdjBEAiAw8vYDQpT+mpXu8sOAqFD7RbPX7rM/nu/gPfeEgwQKngIgSmTVPXrd8f1zgdpxrfosClYvSTSy6C0WHfws7zYfzes=\n"
+          }
+        }
+      },
+      "rekorAtMs": 1765152010500,
+      "statementHex": "0000001467656e61692d6b65796c6f672d686561643a763100000008000000000000000a0000002009fb66d8823663b745b814681441083e2b915390f13ec8559af8553ba6acda1d000000080000019afb423104"
+    },
+    {
+      "seq": 15,
+      "hash": "oES6ACNhpHs0a1Uf7Jy7tLUSxzW5_bcs0sHdlGji9bI",
+      "at": "2025-12-08T00:00:15.500Z",
+      "atMs": 1765152015500,
+      "kid": "e2ee-log-vectors-1",
+      "signature": "FDM7t9lctThNR-YSISleDtXENiRMLcmI5pMJYgIIfozuA71Ip36D08HK72YTII_wn2e5_U6S6YowjpPxjkFRCg",
+      "rekor": {
+        "uuid": "6573c6a236be5c71c9288e7695c59b112fd0869eedb71660d9b0acf33070b2f08f43b0d3c84c21f2",
+        "body": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJlNzc0NTJiZDdhNWQwYjFmODk5NmZlNGZiNzMzOThmYTJhN2U3NjEwZjQ5YWQ3NmQ2NzMzYzA1YTUyZDk0NjY1In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJUURhZzB0bUJnT3dmQ2k0UnRRS05ZUHhEeC82OERVTUk5cDJtSG5ZMFBuT1F3SWdLM0VLT0o0TnhiY0lOblJHU2R4NW9kVTVaeVlXZEp2TjFtZFdxOXV5bXA0PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVEVKSldHSndUakZKV1hrMFZrbzVNamxYVmxOaFJsRldhbVUwYXdwYVpWcENkWGcwYTNvck9WUmlObHBvVlV0S01tMTFlamRYV1RnMmFsTjVhMFpPZEZod1RXUklURkk1VlRnNGVtOVRObkZyT0hOTU5uSlJQVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+        "integratedTime": 1765152102,
+        "logID": "7a11c776bf3ea504bdd8adfa854119f9bd9bb70285e3dd531ff274b2d29ff88d",
+        "logIndex": 4100002,
+        "verification": {
+          "signedEntryTimestamp": "MEUCIFYQAw5mnCIUllJu8TYA+PqI0u1xMPcY8EDg6p5CP0RHAiEA7okQlN9i2mWVdkBMwc/5puEmNyoI3bF9GNls/5m48VQ=",
+          "inclusionProof": {
+            "logIndex": 3,
+            "rootHash": "35526b37b4de5220c2d272e39d9cf13faaf9abbde4d73a5e8c6c84ae2fdd079f",
+            "treeSize": 5,
+            "hashes": [
+              "2099160012df28001003e56b8a26f8b0418e5e727a5b1e789c29f4a0328e847c",
+              "6850a4c8c449839e2c1956f17d54652a82803d2bcbcc786eed3056f015127be2",
+              "1d00ee3304f03294a72eb3217d72ba5b42666e3875048818c3e21410adfbf2d0"
+            ],
+            "checkpoint": "rekor.vectors.test - 7310405020157893745\n5\nNVJrN7TeUiDC0nLjnZzxP6r5q73k1zpejGyEri/dB58=\n\n— rekor.vectors.test ehHHdjBGAiEA6q5PmkF5L1Z7qaz8Fc5wSeBWCda9vltINBBRhsrnk+ECIQCFdAuGNSrPnrAzhp2CmP6ZTyUOoT1rQ1C69KTX75jnCw==\n"
+          }
+        }
+      },
+      "rekorAtMs": 1765152015500,
+      "statementHex": "0000001467656e61692d6b65796c6f672d686561643a763100000008000000000000000f00000020a044ba002361a47b346b551fec9cbbb4b512c735b9fdb72cd2c1dd9468e2f5b2000000080000019afb42448c"
+    }
   ]
- },
- "rekorSubmitterKeyDerHex": "3059301306072a8648ce3d020106082a8648ce3d030107034200042c12176e9375218cb8549f76f565526854158dee2465e641bb1e24cfef536fa66150a2769aecfb598f3a8d2ca414db57a4c7472d1f54f3cce84baaa4f2c2faad",
- "chain": [
-  {
-   "seq": 1,
-   "prev": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-   "hash": "fIdgPeYGvHwNZhYQpLJdh6lNJw3Hp2EQfNJYmf7R4YA"
-  },
-  {
-   "seq": 2,
-   "prev": "fIdgPeYGvHwNZhYQpLJdh6lNJw3Hp2EQfNJYmf7R4YA",
-   "hash": "1757DEgRaxWUmvGe92A_mRQozHEYX32f7omua094hHs"
-  },
-  {
-   "seq": 3,
-   "prev": "1757DEgRaxWUmvGe92A_mRQozHEYX32f7omua094hHs",
-   "hash": "8NqwKu8qTjAJ-wHlrn9wdk9S8XBt4x0AOgfO3iRs3PA"
-  },
-  {
-   "seq": 4,
-   "prev": "8NqwKu8qTjAJ-wHlrn9wdk9S8XBt4x0AOgfO3iRs3PA",
-   "hash": "n1SCB6oHRy0OCqsn81uUxgcrdT2Z1umxJd3d6fbx4PE"
-  },
-  {
-   "seq": 5,
-   "prev": "n1SCB6oHRy0OCqsn81uUxgcrdT2Z1umxJd3d6fbx4PE",
-   "hash": "PS1LBZC3KdBuyj1_YK9vhMnY91hiRvWWDIJ1npLofD4"
-  },
-  {
-   "seq": 6,
-   "prev": "PS1LBZC3KdBuyj1_YK9vhMnY91hiRvWWDIJ1npLofD4",
-   "hash": "JJNFDcD5lHi-sYf0sJiF2R93KcHap2nFlotUCaY6eEE"
-  },
-  {
-   "seq": 7,
-   "prev": "JJNFDcD5lHi-sYf0sJiF2R93KcHap2nFlotUCaY6eEE",
-   "hash": "lA23h1eKrvIdolYIGFfNXquC-cmj0SAveq21g1M3UFM"
-  },
-  {
-   "seq": 8,
-   "prev": "lA23h1eKrvIdolYIGFfNXquC-cmj0SAveq21g1M3UFM",
-   "hash": "MjT_XGwVM4v0fI7amdSJQoVO7crAjPOUCA6gHVgpaG0"
-  },
-  {
-   "seq": 9,
-   "prev": "MjT_XGwVM4v0fI7amdSJQoVO7crAjPOUCA6gHVgpaG0",
-   "hash": "iaqnAKrTaMms0ThpcaIEqr_uljGQ4MNZkLyLcPCIbRk"
-  },
-  {
-   "seq": 10,
-   "prev": "iaqnAKrTaMms0ThpcaIEqr_uljGQ4MNZkLyLcPCIbRk",
-   "hash": "Cftm2II2Y7dFuBRoFEEIPiuRU5DxPshVmvhVO6as2h0"
-  },
-  {
-   "seq": 11,
-   "prev": "Cftm2II2Y7dFuBRoFEEIPiuRU5DxPshVmvhVO6as2h0",
-   "hash": "K-39FX390QVKvevxfDpsJDl82beTKZhcG3_1F--EJVI"
-  },
-  {
-   "seq": 12,
-   "prev": "K-39FX390QVKvevxfDpsJDl82beTKZhcG3_1F--EJVI",
-   "hash": "eKC9mBptAISrO2p3RsHvPktbi6-rJIUrV4nk_8meQLE"
-  },
-  {
-   "seq": 13,
-   "prev": "eKC9mBptAISrO2p3RsHvPktbi6-rJIUrV4nk_8meQLE",
-   "hash": "_1bXWETXNRCvjYL8C5MBwbbgpVr72kFTCQ8g89Lq8vk"
-  },
-  {
-   "seq": 14,
-   "prev": "_1bXWETXNRCvjYL8C5MBwbbgpVr72kFTCQ8g89Lq8vk",
-   "hash": "YUfp4fVxoR0b-7aOu9aWrFVdWAKD2jmExyoNCDEwDLw"
-  },
-  {
-   "seq": 15,
-   "prev": "YUfp4fVxoR0b-7aOu9aWrFVdWAKD2jmExyoNCDEwDLw",
-   "hash": "oES6ACNhpHs0a1Uf7Jy7tLUSxzW5_bcs0sHdlGji9bI"
-  }
- ],
- "heads": [
-  {
-   "seq": 6,
-   "hash": "JJNFDcD5lHi-sYf0sJiF2R93KcHap2nFlotUCaY6eEE",
-   "at": "2025-12-08T00:00:06.500Z",
-   "atMs": 1765152006500,
-   "kid": "e2ee-log-vectors-1",
-   "signature": "0zcu3sux3Eh4nIVa9vS3240lh38yY4wh1f4SBLd938sDPfBfOOUNN89HX4rwbNEF8UXE9QC2NFTIh_s9qdBzDQ",
-   "rekor": {
-    "uuid": "6573c6a236be5c718fdcdbe65242edb9b5de087148c4cad1c8509dfcb5954a1c93423485b9623370",
-    "body": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiI4MDdhMzkxMzNjNjMyZmRlZmY2MDM4NzQyNjI5N2VkMjExNjY0ZjJjMzYwZjIwZDdjODFiOGY2Zjk1OThlMDA1In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJR01POEtyclp5czFrODBWTUVic3hBYkhwaDdEenVmMjFWUVNwdFJUOElzWUFpRUFreE56bVZDUGR1VGdDL1hvaHdTeVZDNEZ1WW9zd1hjRjV4dVdTVVpwbFVrPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVEVKSldHSndUakZKV1hrMFZrbzVNamxYVmxOaFJsRldhbVUwYXdwYVpWcENkWGcwYTNvck9WUmlObHBvVlV0S01tMTFlamRYV1RnMmFsTjVhMFpPZEZod1RXUklURkk1VlRnNGVtOVRObkZyT0hOTU5uSlJQVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
-    "integratedTime": 1765152100,
-    "logID": "7a11c776bf3ea504bdd8adfa854119f9bd9bb70285e3dd531ff274b2d29ff88d",
-    "logIndex": 4100000,
-    "verification": {
-     "signedEntryTimestamp": "MEUCIQCAU7omk81O/uU1hnbiJYOp1jUtoZ0Ns8ngQ7c927RSWwIgdnDlI19jR+3AXrH0bzPyznOwLbD8AGxRA2OiN1sJHqw=",
-     "inclusionProof": {
-      "logIndex": 3,
-      "rootHash": "3de7293dfc39fba8e9cc26c05125a2359e1059a8a5613210c5ca384c9fcbb9e8",
-      "treeSize": 5,
-      "hashes": [
-       "a0d6b3cce5fe199d5b25a592f34ae844943b908eacf23635dca0499cde7bca22",
-       "9b50f8bb742740e90051748e45e6dd17f6f56fe7dc1eab4bd862aa683ad85098",
-       "7c633097adf6d3e6bf1850c9a9aba4a6b0be62203dc7dd5a0fc71d47e3ad40ab"
-      ],
-      "checkpoint": "rekor.vectors.test - 7310405020157893745\n5\nPecpPfw5+6jpzCbAUSWiNZ4QWailYTIQxco4TJ/Lueg=\n\n— rekor.vectors.test ehHHdjBFAiBRHB48fF4kEVkNOPvUrEQsdTLVBSB2eFGBvoUYS80afAIhAJeSn3AjyVltJgSopz4GAn42aQyhGdL1mMRgjvFnldl9\n"
-     }
-    }
-   },
-   "rekorAtMs": 1765152006500,
-   "statementHex": "0000001467656e61692d6b65796c6f672d686561643a7631000000080000000000000006000000202493450dc0f99478beb187f4b09885d91f7729c1daa769c5968b5409a63a7841000000080000019afb422164"
-  },
-  {
-   "seq": 10,
-   "hash": "Cftm2II2Y7dFuBRoFEEIPiuRU5DxPshVmvhVO6as2h0",
-   "at": "2025-12-08T00:00:10.500Z",
-   "atMs": 1765152010500,
-   "kid": "e2ee-log-vectors-1",
-   "signature": "Fw5kqbGnLEKHv6UQol_SwrkMVlU2Ocju04LSs2TgEXKPcy-RD_MIqh_QVqn8sT7tPpY4bOcp2S81nYpEtDsnAw",
-   "rekor": {
-    "uuid": "6573c6a236be5c71abd5dc9bd552c864987bc64df94616ef3359ce461c4a1687aefc22a6557f2425",
-    "body": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiIxZTcwY2UyOWQ3YjU5MjQ0NWY5NDViOGU4NWFjNDc4MGYyMTQzOTMyMjEyOTQxODM3ZGJlOGFjNGEyNmI5ZGY4In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FWUNJUURuSnJCbEJKUmhaYjNudkpzMCtLL1drejc5dkJpQWgyUnBYWnl2ZjlPZ2t3SWhBSkZJcnlqc2V4dlR1L1FXY2MvMzI0cHUyRGVhelhsd1VEUk04VGZyMWtXQyIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVEVKSldHSndUakZKV1hrMFZrbzVNamxYVmxOaFJsRldhbVUwYXdwYVpWcENkWGcwYTNvck9WUmlObHBvVlV0S01tMTFlamRYV1RnMmFsTjVhMFpPZEZod1RXUklURkk1VlRnNGVtOVRObkZyT0hOTU5uSlJQVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
-    "integratedTime": 1765152101,
-    "logID": "7a11c776bf3ea504bdd8adfa854119f9bd9bb70285e3dd531ff274b2d29ff88d",
-    "logIndex": 4100001,
-    "verification": {
-     "signedEntryTimestamp": "MEUCIQCIxfVoeFne+p9t2KLK1eV8mdKOyjjS8ifm+Paez2JsygIgL6l6IGIhNhAlilhRccASrXsom7lzzq5iMFcyOcpd86A=",
-     "inclusionProof": {
-      "logIndex": 3,
-      "rootHash": "36d16caf4b4807fdc7387d0ea107d13a59a96d6c38f015a0c414a9d371092a8e",
-      "treeSize": 5,
-      "hashes": [
-       "94ef72da040e219844bf076a0c1d1db5aa68795943a5306b7ec3970730c472eb",
-       "61b8142c5686d55da7a4543ba750290ee4d3d25a01b6095c1c322719552a9cc4",
-       "e0b924f0e840e0c93b53001fc15cd786daff10e7cbc5af8f190cd5e9ebc4afd7"
-      ],
-      "checkpoint": "rekor.vectors.test - 7310405020157893745\n5\nNtFsr0tIB/3HOH0OoQfROlmpbWw48BWgxBSp03EJKo4=\n\n— rekor.vectors.test ehHHdjBEAiAw8vYDQpT+mpXu8sOAqFD7RbPX7rM/nu/gPfeEgwQKngIgSmTVPXrd8f1zgdpxrfosClYvSTSy6C0WHfws7zYfzes=\n"
-     }
-    }
-   },
-   "rekorAtMs": 1765152010500,
-   "statementHex": "0000001467656e61692d6b65796c6f672d686561643a763100000008000000000000000a0000002009fb66d8823663b745b814681441083e2b915390f13ec8559af8553ba6acda1d000000080000019afb423104"
-  },
-  {
-   "seq": 15,
-   "hash": "oES6ACNhpHs0a1Uf7Jy7tLUSxzW5_bcs0sHdlGji9bI",
-   "at": "2025-12-08T00:00:15.500Z",
-   "atMs": 1765152015500,
-   "kid": "e2ee-log-vectors-1",
-   "signature": "FDM7t9lctThNR-YSISleDtXENiRMLcmI5pMJYgIIfozuA71Ip36D08HK72YTII_wn2e5_U6S6YowjpPxjkFRCg",
-   "rekor": {
-    "uuid": "6573c6a236be5c71c9288e7695c59b112fd0869eedb71660d9b0acf33070b2f08f43b0d3c84c21f2",
-    "body": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJlNzc0NTJiZDdhNWQwYjFmODk5NmZlNGZiNzMzOThmYTJhN2U3NjEwZjQ5YWQ3NmQ2NzMzYzA1YTUyZDk0NjY1In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJUURhZzB0bUJnT3dmQ2k0UnRRS05ZUHhEeC82OERVTUk5cDJtSG5ZMFBuT1F3SWdLM0VLT0o0TnhiY0lOblJHU2R4NW9kVTVaeVlXZEp2TjFtZFdxOXV5bXA0PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVEVKSldHSndUakZKV1hrMFZrbzVNamxYVmxOaFJsRldhbVUwYXdwYVpWcENkWGcwYTNvck9WUmlObHBvVlV0S01tMTFlamRYV1RnMmFsTjVhMFpPZEZod1RXUklURkk1VlRnNGVtOVRObkZyT0hOTU5uSlJQVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
-    "integratedTime": 1765152102,
-    "logID": "7a11c776bf3ea504bdd8adfa854119f9bd9bb70285e3dd531ff274b2d29ff88d",
-    "logIndex": 4100002,
-    "verification": {
-     "signedEntryTimestamp": "MEUCIFYQAw5mnCIUllJu8TYA+PqI0u1xMPcY8EDg6p5CP0RHAiEA7okQlN9i2mWVdkBMwc/5puEmNyoI3bF9GNls/5m48VQ=",
-     "inclusionProof": {
-      "logIndex": 3,
-      "rootHash": "35526b37b4de5220c2d272e39d9cf13faaf9abbde4d73a5e8c6c84ae2fdd079f",
-      "treeSize": 5,
-      "hashes": [
-       "2099160012df28001003e56b8a26f8b0418e5e727a5b1e789c29f4a0328e847c",
-       "6850a4c8c449839e2c1956f17d54652a82803d2bcbcc786eed3056f015127be2",
-       "1d00ee3304f03294a72eb3217d72ba5b42666e3875048818c3e21410adfbf2d0"
-      ],
-      "checkpoint": "rekor.vectors.test - 7310405020157893745\n5\nNVJrN7TeUiDC0nLjnZzxP6r5q73k1zpejGyEri/dB58=\n\n— rekor.vectors.test ehHHdjBGAiEA6q5PmkF5L1Z7qaz8Fc5wSeBWCda9vltINBBRhsrnk+ECIQCFdAuGNSrPnrAzhp2CmP6ZTyUOoT1rQ1C69KTX75jnCw==\n"
-     }
-    }
-   },
-   "rekorAtMs": 1765152015500,
-   "statementHex": "0000001467656e61692d6b65796c6f672d686561643a763100000008000000000000000f00000020a044ba002361a47b346b551fec9cbbb4b512c735b9fdb72cd2c1dd9468e2f5b2000000080000019afb42448c"
-  }
- ]
 }

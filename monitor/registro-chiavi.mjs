@@ -2,7 +2,8 @@
 // Monitor del registro delle chiavi E2EE di GenAI ID (genai-keylog v1).
 //
 // Per ogni ambiente (stg, prod):
-//   1. legge le chiavi fissate in chiavi/registro-chiavi-<env>.json ({rekorPublicKeyPem, headKeys: {kid: x}}); vuote = avviso e basta;
+//   1. legge le chiavi fissate in chiavi/registro-chiavi-<env>.json ({rekorPublicKeyPem, headKeys: {kid: x}}); vuote = salto solo se anche
+//      ID non ne pubblica, altrimenti problema (monitor cieco);
 //   2. controlla che la chiave di Rekor fissata sia quella che ID dichiara (rekorKeySha256 di GET /e2ee/log/jwks) e che ID non dichiari chiavi
 //      delle teste che qui non sono fissate;
 //   3. cerca su Rekor TUTTE le voci firmate con la chiave di Rekor di ID (index/retrieve, poi log/entries/retrieve a gruppi);
@@ -67,7 +68,7 @@ export function httpJson(fetchImpl = globalThis.fetch) {
       headers: body ? { 'content-type': 'application/json', accept: 'application/json' } : { accept: 'application/json' },
       body: body ? JSON.stringify(body) : undefined,
     });
-    if (!r.ok) throw new Error(`${method} ${url}: HTTP ${r.status}`);
+    if (!r.ok) throw Object.assign(new Error(`${method} ${url}: HTTP ${r.status}`), { status: r.status });
     return r.json();
   };
 }
@@ -76,11 +77,17 @@ export function httpJson(fetchImpl = globalThis.fetch) {
 // Tutte le voci della chiave: { uuid, hash (sha256 hex del dato), logIndex, integratedTime }.
 export async function vociRekor(http, rekor, pem) {
   const contenuto = Buffer.from(pem, 'utf8').toString('base64');
+  const uuids = await http(`${rekor}/api/v1/index/retrieve`, { method: 'POST', body: { publicKey: { format: 'x509', content: contenuto } } });
+  if (!Array.isArray(uuids)) throw new Error('Rekor index/retrieve: risposta non è un elenco');
+  return vociPerUuid(http, rekor, pem, uuids);
+}
+
+// Le voci dati gli UUID (log/entries/retrieve, a gruppi). Serve anche per le teste che l'indice non mostra ancora: l'indice di ricerca di
+// Rekor v1 è scritto dopo la voce, a lotti e senza garanzie (README, «Limiti di index/retrieve»), mentre la voce per UUID è nel log.
+export async function vociPerUuid(http, rekor, pem, uuids) {
   const attesa = spkiSha256(pem);
   // la chiave della voce si confronta per SPKI (stessa chiave anche con un PEM scritto diversamente)
   const stessaChiave = (b64) => { try { return spkiSha256(Buffer.from(b64, 'base64').toString('utf8')) === attesa; } catch { return false; } };
-  const uuids = await http(`${rekor}/api/v1/index/retrieve`, { method: 'POST', body: { publicKey: { format: 'x509', content: contenuto } } });
-  if (!Array.isArray(uuids)) throw new Error('Rekor index/retrieve: risposta non è un elenco');
   const unici = [...new Set(uuids)];
   const voci = [];
   for (let i = 0; i < unici.length; i += GRUPPO_REKOR) {
@@ -228,14 +235,43 @@ export function controlla({ env, chiavi, jwks, vociRekor: voci, teste, catena })
 }
 
 // ── un ambiente ──────────────────────────────────────────────────────────────
+// Senza chiavi fissate qui il controllo si salta SOLO se anche ID non ne pubblica (503 da /e2ee/log/jwks, o nessuna chiave né rekorKeySha256):
+// se ID le pubblica e qui mancano, il monitor sarebbe cieco, ed è un problema.
 export async function controllaAmbiente({ env, base, rekor = REKOR, http, leggiChiavi }) {
   const chiavi = await leggiChiavi(env);
-  if (!chiavi?.rekorPublicKeyPem || !chiavi?.headKeys || Object.keys(chiavi.headKeys).length === 0) {
-    return { env, avviso: `chiavi/registro-chiavi-${env}.json senza chiavi fissate: controllo saltato (le chiavi si generano al rilascio)`, problemi: [] };
+  const fissate = !!chiavi?.rekorPublicKeyPem && !!chiavi?.headKeys && Object.keys(chiavi.headKeys).length > 0;
+  let jwks;
+  try {
+    jwks = await http(`${base}/e2ee/log/jwks`);
+  } catch (e) {
+    if (!fissate && (e.status === 503 || e.status === 404)) {
+      return { env, avviso: `chiavi/registro-chiavi-${env}.json senza chiavi fissate e ID non ne pubblica (HTTP ${e.status}): controllo saltato`, problemi: [] };
+    }
+    throw e;
   }
-  const jwks = await http(`${base}/e2ee/log/jwks`);
+  if (!fissate) {
+    const pubblicate = (Array.isArray(jwks?.keys) && jwks.keys.length > 0) || !!jwks?.rekorKeySha256;
+    if (!pubblicate) {
+      return { env, avviso: `chiavi/registro-chiavi-${env}.json senza chiavi fissate e ID non ne pubblica: controllo saltato`, problemi: [] };
+    }
+    return {
+      env,
+      problemi: [{
+        chiave: 'chiavi-non-fissate',
+        titolo: `[registro-chiavi ${env}] ID pubblica le chiavi del registro ma qui non sono fissate`,
+        dettaglio: `GET /e2ee/log/jwks dichiara ${Array.isArray(jwks?.keys) ? jwks.keys.length : 0} chiavi delle teste e rekorKeySha256=${jwks?.rekorKeySha256 ?? '(assente)'}, ma chiavi/registro-chiavi-${env}.json è vuoto: il monitor non controlla niente. Fissa le chiavi con una PR approvata da una seconda persona (vault «Runbook - Registro delle chiavi E2EE»).`,
+      }],
+    };
+  }
   const voci = await vociRekor(http, rekor, chiavi.rekorPublicKeyPem);
   const teste = await tutteLeTeste(http, base);
+  // teste la cui voce (rekor.uuid della testa) l'indice non restituisce: si leggono per UUID. Se la voce c'è ed è giusta il controllo passa;
+  // se non c'è o non è della chiave di ID resta il problema «testa senza voce su Rekor».
+  const note = new Set(voci.map((v) => v.uuid));
+  const mancanti = teste.map((t) => t?.rekor?.uuid).filter((u) => typeof u === 'string' && /^[0-9a-f]{64,80}$/.test(u) && !note.has(u));
+  if (mancanti.length) {
+    try { voci.push(...(await vociPerUuid(http, rekor, chiavi.rekorPublicKeyPem, mancanti)).filter((v) => !note.has(v.uuid))); } catch { /* resta il problema */ }
+  }
   const catena = await tuttaLaCatena(http, base);
   const problemi = controlla({ env, chiavi, jwks, vociRekor: voci, teste, catena });
   return { env, problemi, conteggi: { rekor: voci.length, teste: teste.length, catena: catena.voci.length } };
