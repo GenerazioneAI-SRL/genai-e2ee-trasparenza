@@ -1,4 +1,6 @@
 {
-  "rekorPublicKeyPem": "",
-  "headKeys": {}
+  "rekorPublicKeyPem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEM+PZu6XmHXK51Kq91IfF7RJRSi8y\nvEjk3mV2ef+hCqxuZ9zkcfsrvQdXAbzWVJcBdNEl/1W0+RWHzf6Dx3bJ1w==\n-----END PUBLIC KEY-----\n",
+  "headKeys": {
+    "e2ee-log-20261209-4tmPqG": "4tmPqG87-8sKPNWGOqvnwPYkUxIoUZzsJk-Oj0fVil0"
+  }
 }
